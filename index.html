@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DS &amp; ML Problem Sets — ACCOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ── HERO ─────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-eyebrow">DS &amp; ML Problem Sets</div>
+  <h1>Practice. <span class="grad">Build intuition.</span><br>Master the fundamentals.</h1>
+  <p>117 problems across 11 tracks — from first-day exercises to expert-level challenges.
+     Click any card to open the full problem, hint, and answer key.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num" id="totalCount">114</span>
+      <span class="stat-label">Problems</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">11</span>
+      <span class="stat-label">Tracks</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">5</span>
+      <span class="stat-label">Difficulty levels</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="visibleCount">114</span>
+      <span class="stat-label">Showing</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── FILTERS ──────────────────────────────────────────────────────────── -->
+<div class="filters-wrap">
+  <div class="filters-inner">
+    <span class="filter-label">Track</span>
+    <div class="filter-group" id="trackFilters">
+      <button class="filter-btn active" data-track="all">All</button>
+      <button class="filter-btn" data-track="math">Math</button>
+      <button class="filter-btn" data-track="stats">Statistics</button>
+      <button class="filter-btn" data-track="prob">Probability</button>
+      <button class="filter-btn" data-track="python">Python OOP</button>
+      <button class="filter-btn" data-track="numpy">NumPy</button>
+      <button class="filter-btn" data-track="pandas">Pandas</button>
+      <button class="filter-btn" data-track="sql">SQL</button>
+      <button class="filter-btn" data-track="viz">Visualization</button>
+      <button class="filter-btn" data-track="linalg">Linear Algebra</button>
+      <button class="filter-btn" data-track="calculus">Calculus</button>
+      <button class="filter-btn" data-track="ml">Machine Learning</button>
+    </div>
+    <div class="filter-sep"></div>
+    <span class="filter-label">Difficulty</span>
+    <div class="filter-group" id="diffFilters">
+      <button class="filter-btn active" data-diff="all">All</button>
+      <button class="filter-btn" data-diff="1">Very Easy</button>
+      <button class="filter-btn" data-diff="2">Easy</button>
+      <button class="filter-btn" data-diff="3">Medium</button>
+      <button class="filter-btn" data-diff="4">Hard</button>
+      <button class="filter-btn" data-diff="5">Expert</button>
+    </div>
+    <div class="filter-sep"></div>
+    <button class="filter-btn answer-key-btn" id="answerKeyBtn">OPEN ANSWER KEY</button>
+  </div>
+</div>
+
+<!-- ── PROBLEM GRID ──────────────────────────────────────────────────────── -->
+<main class="main">
+  <div class="empty" id="emptyState">
+    <div class="empty-icon">&#8709;</div>
+    <div class="empty-text">No problems match your current filters.</div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<!-- ── PROBLEM MODAL ─────────────────────────────────────────────────────── -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-meta">
+          <span class="modal-id" id="modalId"></span>
+          <span class="card-track" id="modalTrack"></span>
+          <span class="diff-badge" id="modalDiff"></span>
+        </div>
+        <div class="modal-title" id="modalTitle"></div>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Close">&#10005;</button>
+    </div>
+
+    <div class="modal-body">
+
+      <div>
+        <div class="modal-section-label">Problem</div>
+        <div class="modal-problem">
+          <div class="modal-problem-text" id="modalBody"></div>
+        </div>
+      </div>
+
+      <div class="modal-diff-row">
+        <span class="modal-diff-label">DIFFICULTY</span>
+        <div class="modal-diff-bar-track">
+          <div class="modal-diff-bar-fill" id="modalDiffBar"></div>
+        </div>
+        <span class="modal-diff-label" id="modalDiffNum"></span>
+      </div>
+
+      <div id="modalHintSection">
+        <button class="modal-hint-toggle" id="modalHintToggle">
+          <span class="arrow">&#9658;</span> HINT
+        </button>
+        <div class="modal-hint-box" id="modalHintBox"></div>
+      </div>
+
+      <div>
+        <button class="modal-answer-toggle" id="modalAnswerToggle">
+          <span class="arrow">&#9658;</span> ANSWER KEY
+        </button>
+        <div class="modal-answer-box" id="modalAnswerBox">
+          <div class="modal-answer-inner">
+            <pre id="modalAnswerPre"></pre>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /modal-body -->
+
+    <div class="modal-footer">
+      <button class="modal-nav-btn" id="modalPrev">&#8592; Prev</button>
+      <div>
+        <div class="modal-nav-info" id="modalNavInfo"></div>
+        <div class="modal-nav-title" id="modalNavTitle"></div>
+      </div>
+      <button class="modal-nav-btn" id="modalNext">Next &#8594;</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── FOOTER ────────────────────────────────────────────────────────────── -->
+<footer>
+  <span>DS &amp; ML Problem Sets</span> &mdash; Zero to Expert &nbsp;&middot;&nbsp; 120 Problems &nbsp;&middot;&nbsp; 11 Tracks
+</footer>
+
+<!-- ── WATERMARK ─────────────────────────────────────────────────────────── -->
+<div class="watermark">
+  <span class="watermark-label">Created by</span>
+  <div class="watermark-rule"></div>
+  <span class="watermark-name">ACCOS</span>
+</div>
+
+<!-- ── SCRIPTS — load order matters ─────────────────────────────────────── -->
+<script src="problems.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="modal.js"></script>
+
+</body>
+</html>
